@@ -1,6 +1,5 @@
 import copy
 import os
-import platform
 import shutil
 from pathlib import Path
 
@@ -61,44 +60,31 @@ def get_model(model):
     return m
 
 
-@pytest.fixture(scope="session")
-def bin_path(project_root_path):
-    bin_path = os.path.join(project_root_path, "bin")
-    platform_info = platform.platform().lower()
-    if "linux" in platform_info:
-        bin_path = os.path.join(bin_path, "linux")
-    elif "mac" in platform_info or "darwin" in platform_info:
-        bin_path = os.path.join(bin_path, "mac")
-    else:
-        bin_path = os.path.join(bin_path, "win")
-    return Path(bin_path)
+def _find_exe(name):
+    """Find a MODFLOW executable on the system PATH.
+
+    The executables are not stored in the repository. In CI they are
+    installed by modflowpy/install-modflow-action; locally they can be
+    installed with ``get-modflow`` (installed with flopy).
+    If the executable is not found, the bare name is returned, so
+    that tests guarded by ``exe_exists`` are skipped.
+    """
+    return shutil.which(name) or name
 
 
 @pytest.fixture(scope="session")
-def mf6_exe(bin_path):
-    _, version = os.path.split(bin_path)
-    exe_name = 'mf6'
-    if version == "win":
-        exe_name += '.exe'
-    return os.path.join(bin_path, exe_name)
+def mf6_exe():
+    return _find_exe('mf6')
 
 
 @pytest.fixture(scope="session")
-def zbud6_exe(bin_path):
-    _, version = os.path.split(bin_path)
-    exe_name = 'zbud6'
-    if version == "win":
-        exe_name += '.exe'
-    return os.path.join(bin_path, exe_name)
+def zbud6_exe():
+    return _find_exe('zbud6')
 
 
 @pytest.fixture(scope="session")
-def mfnwt_exe(bin_path):
-    _, version = os.path.split(bin_path)
-    exe_name = 'mfnwt'
-    if version == "win":
-        exe_name += '.exe'
-    return os.path.join(bin_path, exe_name)
+def mfnwt_exe():
+    return _find_exe('mfnwt')
 
 
 @pytest.fixture(scope="session")
