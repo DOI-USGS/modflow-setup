@@ -29,7 +29,7 @@ jobs:
 
     steps:
     - name: Checkout source
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
 
@@ -41,7 +41,7 @@ jobs:
       run: echo "date=$(date +%Y-%m-%d)" >> "${GITHUB_OUTPUT}"
 
     - name: Setup Micromamba
-      uses: mamba-org/setup-micromamba@v3
+      uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
       with:
         environment-file: ci/test_environment.yaml
         cache-environment: false
@@ -58,7 +58,7 @@ jobs:
       shell: bash -l {0}
       run: micromamba info
     - name: Install Modflow executables
-      uses: modflowpy/install-modflow-action@v1
+      uses: modflowpy/install-modflow-action@57bfeb2f0c0a3e15af05256e67bee4af59a4445d # v1.3.1
     - name: Test with latest PyPI flopy
       shell: bash -l {0}
       if: ${{ matrix.python-version == 3.12}}

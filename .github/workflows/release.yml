@@ -22,28 +22,25 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout master branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
       - name: Bump version and push tag
         id: tag_version
-        uses: mathieudutour/github-tag-action@v7
+        uses: mathieudutour/github-tag-action@af99e60ce8132224b8e6ebab5023449fe256ed46 # v7.0.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
+      - name: Create draft release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
-        with:
-          tag_name: ${{ steps.tag_version.outputs.new_tag }}
-          release_name: Modflow-setup ${{ steps.tag_version.outputs.new_tag }}
-          body: |
-            Changes in this Release:
-            ${{ steps.tag_version.outputs.changelog }}
-          draft: true
-          prerelease: false
-
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
+          CHANGELOG: ${{ steps.tag_version.outputs.changelog }}
+        run: |
+          gh release create "$NEW_TAG" \
+            --draft \
+            --title "Modflow-setup $NEW_TAG" \
+            --notes "Changes in this Release:
+          $CHANGELOG"
   docs:
     needs: release
     name: Publish Docs
@@ -51,7 +48,7 @@ jobs:
 
     steps:
     - name: Checkout source
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
         ref: master
@@ -59,15 +56,13 @@ jobs:
 
     - name: Get latest release version number
       id: get_version
-      uses: battila7/get-version-action@v2
-
-    - name: Print version
       shell: bash
       run: |
-        echo ${{ steps.get_version.outputs.version }}
-
+        version=$(git describe --tags --abbrev=0)
+        echo "version=${version#v}" >> "$GITHUB_OUTPUT"
+        echo "$version"
     - name: Setup Micromamba
-      uses: mamba-org/setup-micromamba@v3
+      uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
       with:
         environment-file: ci/test_environment.yml
         cache-environment: true
@@ -77,7 +72,7 @@ jobs:
       shell: bash -l {0}
       run: micromamba info
     - name: Install Modflow executables
-      uses: modflowpy/install-modflow-action@v1
+      uses: modflowpy/install-modflow-action@57bfeb2f0c0a3e15af05256e67bee4af59a4445d # v1.3.1
     - name: Install Modflow-setup and ipykernel
       shell: bash -l {0}
       run: |
@@ -99,7 +94,7 @@ jobs:
         make -C docs html
 
     - name: Deploy 🚀
-      uses: JamesIves/github-pages-deploy-action@v4.9.0
+      uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
       with:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         BRANCH: gh-pages
@@ -123,13 +118,13 @@ jobs:
     steps:
 
       - name: Checkout master branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
           fetch-tags: true
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.x'
           cache: 'pip'
@@ -147,10 +142,10 @@ jobs:
         run: twine check --strict dist/*
 
       - name: Upload package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
           path: dist
 
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@aef6c9b6e301dc803e1bc9133e9ce67ae9b0906b # v1.14.3
