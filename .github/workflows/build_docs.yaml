@@ -8,10 +8,15 @@ on:
     types: [ created ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   docs:
     name: Publish Docs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push to gh-pages
 
     steps:
     - name: Checkout source

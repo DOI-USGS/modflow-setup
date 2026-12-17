@@ -10,6 +10,9 @@ on:
     types:
       - published
 
+permissions:
+  contents: read
+
 jobs:
 
   release:
@@ -18,8 +21,7 @@ jobs:
     if: ${{ github.event_name == 'push' && github.ref_name == 'master' }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: write  # push version tag and create draft release
     steps:
       - name: Checkout master branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,6 +47,8 @@ jobs:
     needs: release
     name: Publish Docs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push to gh-pages
 
     steps:
     - name: Checkout source
@@ -109,8 +113,7 @@ jobs:
     if: ${{ github.event_name == 'release' }}
     runs-on: ubuntu-latest  #ubuntu-22.04
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
       id-token: write  # mandatory for trusted publishing
     environment:  # requires a 'release' environment in repo settings
       name: release
