@@ -64,21 +64,18 @@ jobs:
       if: ${{ matrix.python-version == 3.12}}
       run: |
         pip install flopy
-        pip install git+https://github.com/aleaf/modflow-export@develop
         pip install git+https://github.com/usgs/sfrmaker@develop
     - name: Test with latest conda flopy
       shell: bash -l {0}
       if: ${{ matrix.python-version == 3.13}}
       run: |
         micromamba install flopy
-        pip install git+https://github.com/aleaf/modflow-export@develop
         pip install git+https://github.com/usgs/sfrmaker@develop
     - name: Test with latest develop flopy and pandas 3
       shell: bash -l {0}
       if: ${{ matrix.python-version == 3.14}}
       run: |
         pip install git+https://github.com/modflowpy/flopy@develop --no-deps
-        pip install git+https://github.com/aleaf/modflow-export@develop
         pip install git+https://github.com/usgs/sfrmaker@develop
     - name: Install Modflow-setup and ipykernel
       shell: bash -l {0}
