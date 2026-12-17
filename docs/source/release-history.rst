@@ -2,6 +2,24 @@
 Release History
 ===============
 
+Version 0.9.0 (12/17/2026)
+----------------------------------------
+**New Features:**
+ * Add KD-tree inverse-distance interpolation option (``interpolation_method: kdtree``) for perimeter boundary conditions; ``interpolation_method`` and ``interpolation_k`` can be specified for ``Tmr`` perimeter boundaries.
+ * Allow specifying the layer(s) for head observations with a layer column in the observation input data (configurable via the MODFLOW 6 and MODFLOW-NWT defaults).
+
+**Bug Fixes:**
+ * Exclude inactive parent model cells (idomain < 1 or ibound == 0) from the source points used to interpolate perimeter boundary heads.
+ * Normalize coordinates in ``interpolate.py::interp_weights`` to reduce aspect ratio issues in 3D interpolation (same convention as ``scipy.interpolate.griddata`` with ``rescale=True``).
+ * Support pathlib paths in ``tdis.py::add_date_comments_to_tdis``.
+
+**Security and Maintenance:**
+ * Remove ``eval()`` from ``bcs.py::mftransientlist_to_dataframe``.
+ * Remove modflow-export as a direct dependency, and remove installs of packages from personal GitHub forks in CI, Binder and the documentation (now referencing DOI-USGS/modflow-setup).
+ * MODFLOW executables are no longer stored in the repository; tests look for them on the system path (see :ref:`Running the test suite`). The Binder setup now verifies the checksum of the downloaded executables.
+ * GitHub Actions workflows: pin actions to commit SHAs, replace unmaintained actions, and restrict ``GITHUB_TOKEN`` permissions to the minimum required.
+ * CI testing against PyPI, conda and GitHub (develop) versions of Flopy, with Pandas 3.
+
 Version 0.8.1 (2026-08-07)
 ----------------------------------------
 **Bug Fixes:**
