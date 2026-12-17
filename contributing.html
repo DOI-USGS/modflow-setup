@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contributing to modflow-setup &mdash; modflow-setup 0.8.1.post20+g3979d44 documentation</title>
+  <title>Contributing to modflow-setup &mdash; modflow-setup 0.8.1.post25+g391fd68 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=a629b1fd"></script>
+      <script src="_static/documentation_options.js?v=6ad6437e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -132,7 +132,7 @@ which has similar guidelines to <a class="reference external" href="http://panda
 and <a class="reference external" href="http://xarray.pydata.org/en/stable/">xarray</a>.)</p>
 <section id="getting-started">
 <h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
-<p>All contributions, bug reports, bug fixes, documentation improvements, enhancements, and ideas are welcome. If an issue that interests you isn’t already listed in the <a class="reference external" href="https://github.com/aleaf/modflow-setup/issues">Issues tab</a>, consider <a class="reference external" href="https://docs.github.com/en/free-pro-team&#64;latest/github/managing-your-work-on-github/creating-an-issue">filing an issue</a>.</p>
+<p>All contributions, bug reports, bug fixes, documentation improvements, enhancements, and ideas are welcome. If an issue that interests you isn’t already listed in the <a class="reference external" href="https://github.com/DOI-USGS/modflow-setup/issues">Issues tab</a>, consider <a class="reference external" href="https://docs.github.com/en/free-pro-team&#64;latest/github/managing-your-work-on-github/creating-an-issue">filing an issue</a>.</p>
 </section>
 <section id="bug-reports-and-enhancement-requests">
 <h2>Bug reports and enhancement requests<a class="headerlink" href="#bug-reports-and-enhancement-requests" title="Link to this heading"></a></h2>
@@ -144,7 +144,7 @@ for tips on writing a good bug report.</p>
 <p>Trying the bug-producing code out on the <em>develop</em> branch is often a worthwhile exercise
 to confirm the bug still exists. It is also worth searching existing bug reports and pull requests
 to see if the issue has already been reported and/or fixed.</p>
-<p>To file a bug report or enhancement request, from the issues tab on the <a class="reference external" href="https://github.com/aleaf/modflow-setup">Modflow-setup GitHub page</a>, select “New Issue”.</p>
+<p>To file a bug report or enhancement request, from the issues tab on the <a class="reference external" href="https://github.com/DOI-USGS/modflow-setup">Modflow-setup GitHub page</a>, select “New Issue”.</p>
 <p>Bug reports must:</p>
 <ol class="arabic">
 <li><p>Include a short, self-contained Python snippet reproducing the problem, along with the contents of your configuration file and the full error traceback.
@@ -179,7 +179,7 @@ of python, key dependencies (e.g. numpy, pandas, etc) and operating system. You 
 </li>
 <li><p>Explain why the current behavior is wrong/not desired and what you expect instead.</p></li>
 </ol>
-<p>The issue will then be visible on the <a class="reference external" href="https://github.com/aleaf/modflow-setup/issues">Issues tab</a> and open to comments/ideas from others.</p>
+<p>The issue will then be visible on the <a class="reference external" href="https://github.com/DOI-USGS/modflow-setup/issues">Issues tab</a> and open to comments/ideas from others.</p>
 </section>
 <section id="code-contributions">
 <h2>Code contributions<a class="headerlink" href="#code-contributions" title="Link to this heading"></a></h2>
@@ -189,7 +189,7 @@ of python, key dependencies (e.g. numpy, pandas, etc) and operating system. You 
 <ul class="simple">
 <li><p>All existing tests should pass.  Please make sure that the test
 suite passes, both locally and on
-<a class="reference external" href="https://github.com/aleaf/modflow-setup/actions">GitHub Actions</a>. Status with GitHub Actions will be visible on a pull request.</p></li>
+<a class="reference external" href="https://github.com/DOI-USGS/modflow-setup/actions">GitHub Actions</a>. Status with GitHub Actions will be visible on a pull request.</p></li>
 <li><p>New functionality should include tests.  Please write reasonable
 tests for your code and make sure that they pass on your pull request.</p></li>
 <li><p>Classes, methods, functions, etc. should have docstrings.  The first
@@ -363,6 +363,16 @@ install <em>modflow-setup</em>) by typing:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pytest</span>
 </pre></div>
 </div>
+<p>Some tests run MODFLOW. These tests need the <code class="docutils literal notranslate"><span class="pre">mf6</span></code>, <code class="docutils literal notranslate"><span class="pre">mfnwt</span></code> and <code class="docutils literal notranslate"><span class="pre">zbud6</span></code> executables
+on the system path (they are not stored in the repository, and tests that need an
+executable that can’t be found are skipped). They can be installed with the <code class="docutils literal notranslate"><span class="pre">get-modflow</span></code>
+command that comes with <em>flopy</em>, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="o">-</span><span class="n">modflow</span> <span class="p">:</span><span class="n">python</span>
+</pre></div>
+</div>
+<p>(or <code class="docutils literal notranslate"><span class="pre">get-modflow</span> <span class="pre">&lt;bindir&gt;</span></code> to choose the install location, in which case
+<code class="docutils literal notranslate"><span class="pre">&lt;bindir&gt;</span></code> needs to be added to the system path). In GitHub Actions,
+the executables are installed by <a class="reference external" href="https://github.com/modflowpy/install-modflow-action">modflowpy/install-modflow-action</a>.</p>
 </section>
 </section>
 <section id="updating-the-documentation">
@@ -422,7 +432,7 @@ can be done by installing <code class="docutils literal notranslate"><span class
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026, Modflow-setup developers |.
-      <span class="lastupdated">Last updated on Nov 23, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 
