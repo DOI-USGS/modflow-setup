@@ -41,7 +41,7 @@ jobs:
     - name: Test install from github
       shell: bash -l {0}
       run: |
-        pip install git+https://github.com/aleaf/modflow-setup@develop
+        pip install git+https://github.com/DOI-USGS/modflow-setup@develop
         pytest mfsetup/tests/test_import.py
     - run: pip uninstall modflow-setup -y
     - name: Test install from pypi

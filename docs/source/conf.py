@@ -59,8 +59,8 @@ extensions = [
 #example_gallery_config = {
 #    'examples_dirs': ['../../examples/'],
 #    'pattern': '.ipynb',
-#    'urls': 'https://github.com/aleaf/modflow-setup/tree/develop/examples',
-#    'binder_url': 'https://mybinder.org/v2/gh/aleaf/modflow-setup/develop?filepath=examples'
+#    'urls': 'https://github.com/DOI-USGS/modflow-setup/tree/develop/examples',
+#    'binder_url': 'https://mybinder.org/v2/gh/DOI-USGS/modflow-setup/develop?filepath=examples'
 #}
 #
 #process_examples = not os.path.exists(os.path.join(os.path.dirname(__file__), 'examples'))

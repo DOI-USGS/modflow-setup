@@ -21,7 +21,7 @@ Trying the bug-producing code out on the *develop* branch is often a worthwhile 
 to confirm the bug still exists. It is also worth searching existing bug reports and pull requests
 to see if the issue has already been reported and/or fixed.
 
-To file a bug report or enhancement request, from the issues tab on the `Modflow-setup GitHub page <https://github.com/aleaf/modflow-setup>`_, select "New Issue".
+To file a bug report or enhancement request, from the issues tab on the `Modflow-setup GitHub page <https://github.com/DOI-USGS/modflow-setup>`_, select "New Issue".
 
 Bug reports must:
 
@@ -71,7 +71,7 @@ In particular, when submitting a pull request:
 
 - All existing tests should pass.  Please make sure that the test
   suite passes, both locally and on
-  `GitHub Actions <https://github.com/aleaf/modflow-setup/actions>`_. Status with GitHub Actions will be visible on a pull request.
+  `GitHub Actions <https://github.com/DOI-USGS/modflow-setup/actions>`_. Status with GitHub Actions will be visible on a pull request.
 
 - New functionality should include tests.  Please write reasonable
   tests for your code and make sure that they pass on your pull request.
@@ -334,4 +334,4 @@ From the root of the modflow-setup repository, you should then install the
 Then ``isort`` will be run automatically each time you commit changes. You can skip these checks with ``git commit --no-verify``.
 
 .. _filing an issue: https://docs.github.com/en/free-pro-team@latest/github/managing-your-work-on-github/creating-an-issue
-.. _Issues tab: https://github.com/aleaf/modflow-setup/issues
+.. _Issues tab: https://github.com/DOI-USGS/modflow-setup/issues
