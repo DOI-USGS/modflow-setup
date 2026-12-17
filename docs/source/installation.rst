@@ -126,14 +126,14 @@ to incorporate a bug fix that was made after the latest release. Pip can also be
 
 .. code-block:: bash
 
-    pip install git+https://github.com/aleaf/modflow-setup@develop
+    pip install git+https://github.com/DOI-USGS/modflow-setup@develop
 
 (for the develop branch). Subsequent updates can then be made with
 
 .. code-block:: bash
 
     pip uninstall modflow-setup
-    pip install git+https://github.com/aleaf/modflow-setup@develop
+    pip install git+https://github.com/DOI-USGS/modflow-setup@develop
 
 Installing the Modflow-setup source code in-place
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -141,7 +141,7 @@ Alternatively, if you intend to contribute to Modflow-setup (please do!) or upda
 
 .. code-block:: bash
 
-    git clone https://github.com/aleaf/modflow-setup.git
+    git clone https://github.com/DOI-USGS/modflow-setup.git
     cd modflow-setup
     pip install -e .
 
@@ -285,10 +285,10 @@ so it needs to be commented out on other operating systems (normally it wouldn't
 .. _Conda environment: https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html
 .. _conda-pack: https://conda.github.io/conda-pack/
 .. _condarc: https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html
-.. _download: https://github.com/aleaf/modflow-setup/archive/master.zip
-.. _gis.yml: https://raw.githubusercontent.com/aleaf/modflow-setup/master/gis.yml
+.. _download: https://github.com/DOI-USGS/modflow-setup/archive/master.zip
+.. _gis.yml: https://raw.githubusercontent.com/DOI-USGS/modflow-setup/master/gis.yml
 .. _Download the DOI SSL certificate: https://tst.usgs.gov/applications/application-and-script-signing/
 .. _pip: https://packaging.python.org/tutorials/installing-packages/#use-pip-for-installing
-.. _Readme file: https://github.com/aleaf/modflow-setup/blob/master/Readme.md
-.. _requirements.yml: https://raw.githubusercontent.com/aleaf/modflow-setup/master/requirements.yml
+.. _Readme file: https://github.com/DOI-USGS/modflow-setup/blob/master/Readme.md
+.. _requirements.yml: https://raw.githubusercontent.com/DOI-USGS/modflow-setup/master/requirements.yml
 .. _using git: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git

@@ -157,8 +157,6 @@ def test_tmr_interpolation_method_kdtree(pleasant_model):
 def test_get_boundary_cells_shapefile(shellmound_tmr_model_with_dis, test_data_path, tmpdir):
     m = shellmound_tmr_model_with_dis
 
-    from mfexport import export
-    export(m, m.modelgrid, 'dis', 'idomain', pdfs=False, output_path=tmpdir)
     boundary_shapefile = test_data_path / 'shellmound/tmr_parent/gis/irregular_boundary.shp'
     tmr = Tmr(m.parent, m,
                  inset_parent_period_mapping=m.parent_stress_periods,

@@ -8,5 +8,5 @@ Click |binderexample| to launch a `Binder`_ environment where you can run/intera
 .. _Binder: https://mybinder.org/
 .. |binderexample| raw:: html
 
-   <a href="https://mybinder.org/v2/gh/aleaf/modflow-setup/develop?urlpath=lab/tree/examples" target="_blank">here</a>
+   <a href="https://mybinder.org/v2/gh/DOI-USGS/modflow-setup/develop?urlpath=lab/tree/examples" target="_blank">here</a>
 .. _Jupyter Notebook: https://jupyter.org/
