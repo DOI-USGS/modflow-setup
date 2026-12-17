@@ -346,6 +346,10 @@ def mftransientlist_to_dataframe(mftransientlist, squeeze=True):
     # create list of dataframes for each stress period
     # each with index of k, i, j
     dfs = []
+    # cellids are cast to strings so that they can be grouped on;
+    # keep a lookup of the original values to cast them back
+    # (instead of parsing the strings)
+    cellid_lookup = {}
     for per, recs in data.data.items():
 
         if recs is None or len(recs) == 0:
@@ -362,7 +366,9 @@ def mftransientlist_to_dataframe(mftransientlist, squeeze=True):
                 dfi['cellid'] = list(zip(dfi.k, dfi.i, dfi.j))
                 dfi.drop(['k', 'i', 'j'], axis=1, inplace=True)
             if 'cellid' in dfi.columns:
-                dfi['cellid'] = dfi['cellid'].astype(str)
+                cellid_str = dfi['cellid'].astype(str)
+                cellid_lookup.update(zip(cellid_str, dfi['cellid']))
+                dfi['cellid'] = cellid_str
             dfi = dfi.set_index(names)
 
             # aggregate (sum) data to model cells
@@ -382,7 +388,7 @@ def mftransientlist_to_dataframe(mftransientlist, squeeze=True):
             keep.append(squeezed)
         df = pd.concat(keep, axis=1)
     data_cols = df.columns.tolist()
-    df.index = [eval(s) for s in df.index]
+    df.index = [cellid_lookup[s] for s in df.index]
     df['cellid'] = df.index.tolist()
     idx_cols = ['cellid']
     if isinstance(df.index.values[0], tuple):
