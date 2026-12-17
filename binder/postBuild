@@ -1,6 +1,8 @@
 #!/bin/bash
-
-curl -L -o linux.zip https://github.com/MODFLOW-USGS/executables/releases/download/3.0/linux.zip?raw=true
+set -e
+curl -L -o linux.zip https://github.com/MODFLOW-USGS/executables/releases/download/3.0/linux.zip
+# verify the download against the known hash of the executables 3.0 release asset
+echo "6bae2a7376ff9dd5b9ce5e3fb10f44fd080f62c8cc02651d783cf026cf438064  linux.zip" | sha256sum -c -
 mkdir binaries
 unzip linux.zip -d binaries
 rm linux.zip

@@ -280,6 +280,17 @@ install *modflow-setup*) by typing::
 
     pytest
 
+Some tests run MODFLOW. These tests need the ``mf6``, ``mfnwt`` and ``zbud6`` executables
+on the system path (they are not stored in the repository, and tests that need an
+executable that can't be found are skipped). They can be installed with the ``get-modflow``
+command that comes with *flopy*, for example::
+
+    get-modflow :python
+
+(or ``get-modflow <bindir>`` to choose the install location, in which case
+``<bindir>`` needs to be added to the system path). In GitHub Actions,
+the executables are installed by `modflowpy/install-modflow-action <https://github.com/modflowpy/install-modflow-action>`_.
+
 6) Updating the Documentation
 -----------------------------
 
